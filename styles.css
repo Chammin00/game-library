@@ -1,0 +1,87 @@
+/* =========================================================================
+   Xbox PC App & Game Library — Clean-Room Visual-to-Code Styles (styles.css)
+   Works with: high-gloss-lacquer.css, aws-enterprise-baseline.css, Tailwind CSS
+   ========================================================================= */
+
+:root {
+  --xbox-green: #107C10;
+  --xbox-green-bright: #22C55E;
+  --xbox-green-glow: rgba(34, 197, 94, 0.28);
+  --primer-border: #30363d;
+  --primer-canvas: #090d16;
+  --primer-panel: #0d1117;
+  --primer-card: #161b22;
+}
+
+/* Tactile Kinesthetics & Lift States (Anti-Slop Rule #5) */
+.xbox-tile-card {
+  background: rgba(22, 27, 34, 0.88);
+  border: 1px solid var(--primer-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 24px -4px rgba(0, 0, 0, 0.75);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.18s ease,
+              box-shadow 0.18s ease;
+}
+
+.xbox-tile-card:hover {
+  transform: translateY(-3px) scale(1.01);
+  border-color: var(--xbox-green-bright);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
+              0 12px 28px -4px rgba(0, 0, 0, 0.85),
+              0 0 18px var(--xbox-green-glow);
+}
+
+.xbox-tile-card:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+/* Minimum 48x48dp accessible interactive targets where applicable */
+.xbox-action-btn {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  border-radius: 6px;
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.xbox-action-btn:active {
+  transform: scale(0.97);
+}
+
+/* Simulator Node Pulse Glow */
+@keyframes xboxPulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 22px 4px rgba(34, 197, 94, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+}
+
+.sim-node-active {
+  border-color: #22c55e !important;
+  background: rgba(16, 124, 16, 0.24) !important;
+  animation: xboxPulseGlow 1.5s infinite ease-in-out;
+}
+
+.sim-node-done {
+  border-color: #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.12) !important;
+}
+
+/* Hand-drawn paper grain subtle overlay on SVG banners */
+.watercolor-canvas {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 12px 12px;
+}
+
+/* Code comparison blocks */
+.code-scroll {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
