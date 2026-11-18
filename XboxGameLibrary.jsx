@@ -28,7 +28,7 @@ export function XboxGameCard({ game, onInspect, onLaunch }) {
   return (
     <article
       onClick={() => onInspect(game)}
-      className="group relative rounded-xl bg-[#161b22]/90 border border-[#30363d] hover:border-[#22c55e] transition-all duration-200 hover:-translate-y-0.5 overflow-hidden cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_24px_-4px_rgba(0,0,0,0.75)] flex flex-col justify-between"
+      className="group relative rounded-xl bg-[#161b22]/90 border border-[#30363d] hover:border-[#22c55e] transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-200 hover:-translate-y-0.5 overflow-hidden cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_24px_-4px_rgba(0,0,0,0.75)] flex flex-col justify-between"
     >
       {/* Visual Cover Art Banner (Hand-Drawn Ink & Watercolor SVG Surface) */}
       <div className="relative h-40 w-full overflow-hidden bg-[#090d16] border-b border-[#30363d]">
